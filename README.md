@@ -4,6 +4,7 @@
 
 ## 项目入口
 
+- [逐版更新日志](CHANGELOG.md) · [修改原因](DECISIONS.md) · [当前进度与换电脑说明](STATE.md)
 - [带读与协作规则](AGENTS.md) 和 [解析样板](docs/解析样板.md)
 - [DeepSeek 生成提示词](lib/reading-guide.ts) 与 [编辑流程](lib/deepseek-editor.ts)
 - [阅读界面](components/full-reader.tsx)、[接口](app/api)、[数据库迁移](drizzle)
