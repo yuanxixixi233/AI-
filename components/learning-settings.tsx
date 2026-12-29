@@ -1,0 +1,8 @@
+'use client';
+import {copy} from '@/lib/copy-text';
+import {useEffect} from 'react';
+import {useReaderPreferences} from './reading-preferences';
+import {readerPreferenceStyles} from '@/lib/reader-preferences';
+import {useLearning} from './learning-context';
+export function ApplyLearningSettings(){const{prefs}=useReaderPreferences(),{route}=useLearning();useEffect(()=>{const el=document.documentElement;el.dataset.studyNight=String(prefs.night);el.dataset.studyFocus=String(prefs.focus&&route.view==='reader');el.dataset.studyMotion=String(prefs.motion);const styles=readerPreferenceStyles(prefs);for(const[key,value]of Object.entries(styles))el.style.setProperty(key,value);return()=>{delete el.dataset.studyNight;delete el.dataset.studyFocus;delete el.dataset.studyMotion;for(const key of Object.keys(styles))el.style.removeProperty(key);};},[prefs,route.view]);return null;}
+export function ReadingSummary(){const{articles,records,navigate}=useLearning();const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const seconds=records.readingDays?.find(d=>d.day===today)?.seconds||0;const last=(records.items||[]).find(i=>i.kind==='reading-position');const a=articles.find(a=>a.id===last?.articleId);return <><span>{today.slice(5).replace('-','月')}{copy("9aaebe130452c454","日 · 今日已阅读")}<strong>{Math.floor(seconds/60)} 分 {Math.floor(seconds%60)} 秒</strong></span>{last&&a?<button className="text-button reading-resume" onClick={()=>navigate('reader',a.id,last.payload.chapterId,last.payload.blockId)}>继续：{a.title} · 第 {Number(last.payload.index)+1}/{last.payload.total} 段</button>:<span>{copy("3381f8e836350794","进入带读后记录阅读位置")}</span>}</>;}

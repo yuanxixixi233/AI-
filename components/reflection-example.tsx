@@ -1,0 +1,4 @@
+'use client';
+import type{Chapter}from '@/lib/learning-types';import{Rich}from './learning-context';
+function keywords(text:string){return text.replace(/\*\*([^*]+)\*\*/g,(m,t:string)=>t.length>12||/[，。！？]/.test(t)?t:m);}
+export function ReflectionExample({chapter:c}:{chapter:Chapter}){const example=c.reflection,points=example?.points||[c.recap],chains=example?.chains||c.chain.slice(0,2);return <section className="reflection-example"><h3>本章复盘示范</h3><p className="reflection-intro">把刚读的内容整理成几个能说清楚的判断。</p><h4>{points.length} 个要点：</h4><ol className="reflection-points">{points.map((s,i)=><li key={i}><Rich text={keywords(s)}/></li>)}</ol><h4>{chains.length} 条因果链：</h4><ol className="reflection-chains">{chains.map((s,i)=><li key={i}><Rich text={keywords(s)}/></li>)}</ol><h4>1 个日常应用：</h4><p className="reflection-application"><Rich text={keywords(example?.application||c.example.text)}/></p></section>;}

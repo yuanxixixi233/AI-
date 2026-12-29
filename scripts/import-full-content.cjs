@@ -1,0 +1,36 @@
+const fs=require('fs');
+const old=JSON.parse(fs.readFileSync('lib/seed-data.json','utf8'));
+const read=name=>JSON.parse(fs.readFileSync('../'+name+'.json','utf8'));
+const cook=read('full-cook-reading'),nbs=read('full-nbs-reading'),oecd=read('full-oecd-reading');
+// Keep the official paragraph boundaries while aligning every sentence explanation.
+function chapters(source){return source.chapters.map(c=>{const groups=new Map();for(const p of c.passages){const id=p.paragraphId||('p'+(p.paragraph??p.id));if(!groups.has(id))groups.set(id,{id,original:'',translation:'',analysis:[],emphasis:[]});const g=groups.get(id);g.original+=(g.original?' ':'')+p.original;g.translation+=(g.translation?'':'')+(p.translation||'');g.analysis.push(...p.analysis);}
+return{...c,title:c.title.replace(/^\d+\s*·\s*/,''),passages:[...groups.values()]};});}
+const copy=(number,chapterId)=>({...old[0].questions.find(q=>q.id==='q'+number),chapterId});
+const qs=[];
+function single(id,chapterId,point,context,ask,options,answer,explanation,wrong){qs.push({id,chapterId,type:'single',tag:'案例推理',point,context,ask,options,answer,explanation,wrong});}
+single('global-1','global','央行的国内目标与全球冲击','美国央行以国内就业和物价为目标。海外能源供应中断，使美国企业进口能源和运输费用上升。','这件海外事件为什么进入国内货币政策分析？',['能源成本会影响本国企业定价、居民购买力与总需求。','因为能源在海外生产，国内物价统计会自动剔除这些成本。','央行应把稳定海外能源价格直接替代国内就业目标。','国内政策利率会直接决定海外能源生产数量。'],0,'海外冲击通过进口成本进入国内价格，又通过家庭实际购买力和企业投资影响国内就业。目标仍然是国内目标，分析范围需要覆盖冲击来源。',['成本与购买力是两条具体传导路径。','国内价格反映居民实际支付的价格，不按成本来源国剔除。','冲击来源与政策目标是不同层次。','国内利率主要改变融资和需求，不能直接指定海外产量。']);
+single('global-2','global','小型开放经济与外部需求','智利矿业企业向多个国家出口铜，海外数据中心投资增加带来更多铜需求。','哪组信息最有助于判断这一变化对智利的影响？',['智利国内商店营业时间，以及数据中心的网站访问量。','海外铜需求、铜价、智利产能和出口收入的变化。','只看美国政策利率的绝对数值，其他变量都可以忽略。','只看铜的颜色和物理形状是否变化。'],1,'外部需求首先改变订单与商品价格，再影响出口收入。当地能否增加产量，取决于产能与投入约束；已有产量也可能因价格提高获得更多收入。',['这些信息不能直接连接铜出口收入。','订单、价格、数量共同构成可检验的传导链。','利率会影响需求，但不足以替代产业变量。','产品物理属性没有解释这一轮需求变化。']);
+single('global-3','global','共同冲击为何产生不同国家结果','两个国家都面临能源涨价。甲国是能源净进口国，乙国是能源净出口国。','为什么不能直接推断两国都同样受损？',['进口国承担更高进口账单，出口国可能取得更多出口收入，产业和家庭内部还会继续分配这些影响。','只要油价涨幅相同，两国实际收入变化必然相同。','净出口国的每一家企业和家庭都会等比例受益。','净进口国的商品出口收入会因定义自动归零。'],0,'贸易条件（出口价格相对于进口价格的比例；例如进口油更贵而出口商品价格不变，会减少同样出口收入能换回的进口量）决定国家层面的收入影响。国内分配再取决于生产、消费与税收结构。',['国家贸易结构与国内分配都需要纳入。','同一价格冲击面对不同贸易结构。','能源消费者可能受损，收益分配不均。','能源净进口与其他商品出口可以同时存在。']);
+for(const n of [2,3,4,20])qs.push(copy(n,'trade'));
+for(const n of [5,6,27])qs.push(copy(n,'ai-capital'));
+single('ai-capital-4','ai-capital','AI需求与资源瓶颈','一家数据中心已买好服务器，但当地电网扩容需要两年，铜材供应也较紧。','哪项最准确描述当前投资与未来生产率的关系？',['服务器付款发生后，全部生产率收益会在同一天实现。','电力约束会影响设备实际使用，建设支出与投入使用后的效率收益存在时间差。','只要算力设备价格下降，电网约束便不存在。','铜材需求增加意味着每一家铜矿都能立即等比例增产。'],1,'投资形成当期订单，但有效产出需要设备、电力、软件和组织配套。互补投入（需要一起使用的生产要素；例如咖啡机需要电源）短缺会推迟收益兑现。',['购买支出不等于立即可用的产能。','设备与电力是互补投入，时间顺序影响收益。','设备价格不能替代供电能力。','矿业扩产有建设周期。']);
+single('ai-labor-1','ai-labor','任务替代与职业消失','会计事务所让AI完成发票分类，原来做录入的员工开始核对异常并解释客户账目。','这最直接说明什么？',['一个任务被自动化，就意味着对应职业所有工作都消失。','职业包含多种任务，AI可以改变任务组合并提高某些员工的产出。','员工任务变化意味着市场对会计服务需求固定为零。','任何AI采用都会在当月提高所有员工工资。'],1,'职业是任务的组合。分类任务被替代，核验与沟通任务仍有需求；工资变化还取决于技能供需和企业分配。',['把任务误当作整个职业。','替代某项任务与补充另一项任务可以同时发生。','任务重组不等于服务需求消失。','工资不是技术采用的机械同步结果。']);
+single('ai-labor-2','ai-labor','互补技能与劳动需求','一家客服公司用AI回答常见问题，但需要员工处理复杂投诉，并检查模型回答。','哪项培训最贴合这一变化？',['只练习重复复制AI已有的标准答案。','同时训练事实核验、专业判断与复杂沟通，使员工能处理自动化留下的难题。','完全取消业务知识培训，因为工具能回答每一种问题。','只减少每位员工的电脑数量，其他安排不变。'],1,'互补技能（能提高工具使用价值的能力；例如专业知识帮助识别模型的错误建议）使员工在新的任务分工中提供更高价值。',['与自动化任务重复，互补价值较少。','核验、判断与沟通针对剩余复杂任务。','没有业务知识就难以发现错误。','设备减少没有直接培养所需技能。']);
+single('ai-labor-3','ai-labor','转型成本与总量生产率','AI让整个行业平均产出提高，但一名被替代岗位的员工需要半年培训才能进入新岗位。','哪种解释能同时容纳这两个事实？',['平均生产率上升保证每个人立即受益。','总量效率可以提高，个体仍会因技能与岗位不匹配经历收入和就业过渡。','只要有转型失业，总量生产率就不可能上升。','培训期间的收入损失属于GDP统计错误。'],1,'技能匹配需要时间。企业总体更高效与部分劳动者短期受损可以并存，这也是培训、就业服务和过渡支持的现实切入点。',['平均值不描述每个人的处境。','总量收益与分配、过渡成本是同时存在的层次。','技术效率与短期匹配摩擦可以并存。','收入损失是真实处境。']);
+qs.push({id:'ai-labor-4',chapterId:'ai-labor',type:'self',tag:'机制复述',point:'技术扩散、企业采用与劳动力转型',context:'大型企业已采用AI，小型企业仍缺少数据整理能力和管理经验；一些员工担心技能过时。',ask:'用一家熟悉的企业举例，解释为什么技术已经存在，经济收益仍需要逐步扩散，并提出一项帮助员工转型的措施。',answer:'技术存在后，企业还需要互补投入与组织调整。例如小餐馆使用AI排班前，要先整理客流数据并培训店长。员工培训可帮助其从手工排班转向核验结果与处理突发情况。',explanation:'回答应串起工具、配套、采用时间与员工任务变化。举例时指出具体工作和培训内容，会比只说“提高技能”更清晰。',checks:['说出一个具体企业和任务','说明至少一种互补投入或组织调整','解释收益为何存在时间差','提出与新任务有关的培训或转岗措施']});
+for(const n of [17,18,19,21,23,24])qs.push(copy(n,'inflation'));
+for(const n of [13,14,15,16])qs.push(copy(n,'employment'));
+for(const n of [25,26,28,29,30,31,32])qs.push(copy(n,'policy'));
+for(const n of [33,34,35])qs.push(copy(n,'framework'));
+qs.push({id:'framework-4',chapterId:'framework',type:'self',tag:'全文复盘',point:'从国际冲击到国内政策的完整证据链',context:'回到Cook的演讲：全球能源与AI投资改变成本和需求；国内通胀仍有压力，就业总量与求职体验存在差异。',ask:'选一条能源或AI的传导路径，从海外变化讲到企业或家庭，再讲到就业、通胀和央行如何判断政策。指出你会持续观察的一项数据。',answer:'例如能源供给收紧推高运输成本，企业在涨价和降低利润间选择，家庭实际购买力下降，可能压缩其他消费。央行需要同时观察价格扩散与就业需求，结合后续数据判断利率力度；可继续观察核心服务价格或职位空缺。',explanation:'完整复盘需要一条可追踪的因果链。每一步都应说明谁的成本、收入或选择改变，再连接政策目标。',checks:['明确选定能源或AI冲击','说明企业或家庭的具体调整','分别连接物价与就业','提出相关数据并解释观察它的原因']});
+const cchap=chapters(cook);
+const infl=cchap.find(c=>c.id==='inflation');infl.theory.explanation+=' 延伸到债券：未来通胀（物价预计涨得更快，会侵蚀固定票息的购买力，例如同样100元利息能买到更少商品）推高投资者要求的名义收益；未来短期利率（投资者预期以后滚动购买短债能取得的回报，例如连续存一年期存款的替代收益）影响长期债券的机会成本；期限溢价（承担长时间价格与利率不确定性要求的额外补偿，例如担心十年内利率意外上升，提前卖债会亏损）也会改变长端收益率。固定票息旧债面对更高的新债收益率，通常要降价才能提供具有竞争力的回报。';
+const policy=cchap.find(c=>c.id==='policy');policy.theory.explanation+=' 企业与家庭的传导有时间差：浮动利率贷款较快重新计息，固定利率借款往往到期再融资才承受新利率。基点（利率变动单位，100基点等于1个百分点；如4%到4.25%增加25基点）区分单次幅度与累计幅度。点阵图（官员各自认为适当的未来政策利率路径；如经济预测改变，点位也会改变）提供条件判断。市场价格还取决于预期差（新信息偏离原有预期的部分；如本次加息符合预期，但未来暗示加更多次）。';
+function make(source,opts,questions){return {...opts,learningDate:source.learningDate,sourceDate:source.sourceDate,sourceUrl:source.sourceUrl,author:source.author||'OECD',sourceNote:source.sourceNote||source.rights.attribution+' '+source.editorialNote,chapters:chapters(source),questions};}
+const main=make(cook,{id:'cook-full-2026-12-08',title:'从全球冲击，读到自己的生活',englishTitle:cook.title,subtitle:'能源、AI投资、就业与通胀：完整带读Cook的全球经济演讲。',source:'美联储理事会',language:'en',category:'宏观策略',minutes:65,cover:'growth',overview:'从智利的铜矿到美国的数据中心，再回到家庭的账单与求职选择。沿着完整原文的八个章节，追踪国际变化怎样进入国内经济与利率判断。',takeaways:['全球冲击如何改变国内成本与需求','AI建设、技术扩散和就业转型的时间差','把通胀、就业与利率放进同一条证据链']},qs);main.chapters=cchap;
+const oq=fs.existsSync('../full-oecd-questions.json')?read('full-oecd-questions'):[];
+const nq=fs.existsSync('../full-nbs-questions.json')?read('full-nbs-questions'):[];
+const o=make(oecd,{id:'oecd-full-2026-12-07',title:oecd.title,englishTitle:oecd.titleEn,subtitle:'增长好于预期，为什么仍需关注能源缓冲、AI风险与财政空间？',source:'OECD',language:'en',category:'宏观策略',minutes:45,cover:'rates',overview:'完整阅读OECD最新经济展望新闻稿，把增长预测、能源成本、通胀与财政政策逐一连起来。',takeaways:['分清增长水平、增速和预测修订','理解能源缓冲如何消耗','检验AI与财政风险的传导']},Array.isArray(oq)?oq:oq.questions||[]);
+const n=make(nbs,{id:'nbs-full-2026-12-08',title:'生产与消费，为何走出不同节奏？',englishTitle:nbs.title,subtitle:'完整阅读10月经济运行发布稿及文字附注，学会核对总量、分项和统计口径。',source:'国家统计局',language:'zh',category:'中国宏观',minutes:50,cover:'china',overview:'把工业、服务、消费、投资、就业和物价逐项拆开，再用完整统计附注核对这些数字究竟测量了什么。',takeaways:['不同产业为何呈现不同增速','消费、投资与贸易的不同作用','从调查范围、价格口径与时间基准读数据']},Array.isArray(nq)?nq:nq.questions||[]);
+fs.writeFileSync('lib/seed-data.json',JSON.stringify([main,n,o],null,2)+'\n');
+console.log(JSON.stringify([main,n,o].map(a=>({id:a.id,chapters:a.chapters.length,paragraphs:a.chapters.reduce((n,c)=>n+c.passages.length,0),questions:a.questions.length}))));

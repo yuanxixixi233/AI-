@@ -1,0 +1,122 @@
+/* Reading roles are consistent across the reader, questions and saved answers. */
+:root {
+  --reader-en-size: 21px;
+  --reader-zh-size: 18px;
+  --reader-note-size: 15px;
+  --prose-font: var(--latin-font),"STZhongsong","华文中宋","Noto Serif SC","Songti SC","SimSun",serif;
+  --heading-font: var(--latin-font),"SimSun","宋体","Songti SC","Noto Serif SC",serif;
+  --note-font: var(--latin-font),"SimSun","宋体","Songti SC","Noto Serif SC",serif;
+  --example-font: var(--latin-font),"KaiTi","楷体","STKaiti","Kaiti SC","Noto Serif SC",serif;
+  --serif: var(--heading-font);
+  --reading-song: var(--prose-font);
+}
+body {font-family:var(--prose-font)}
+h1,h2,h3,h4,h5,h6 {font-family:var(--heading-font)}
+button,input,select {font-family:var(--sans)}
+textarea {font-family:var(--prose-font)}
+.article-title,.reader-subtitle,.chapter-sidebar h3,.chapter-heading h1,.chapter-heading h2,.background-reading summary,.background-reading h2,.practical-speech h2,.structured-reading h4,.theory-strip h3,.daily-example h3,.question-panel h2,.question-panel h3 {font-family:var(--heading-font)}
+.full-reading-page .full-article-heading>p,.chapter-heading>p,.background-reading,.teaching-block,.full-reading-page .passage-analysis p,.full-reading-page .chinese-source,.full-reading-page .translation p,.full-reading-page .theory-strip p,.chapter-recap p,.causal-flow p,.chapter-output p,.chapter-output li,.practical-speech blockquote,.question-context p,.question-ask,.answer-option,.question-feedback p,.reference-answer p,.question-entry p,.review-card p,.self-reference p,.self-check-row,.self-check,.notebook-entry p,.study-log p,.concept-panel p,.argument-details p,.word-lookup,.form-error {font-family:var(--prose-font)}
+.full-reading-page .english-text {font-family:var(--latin-font),serif;font-size:var(--reader-en-size);line-height:1.65}
+.full-reading-page .full-article-heading>p,.full-reading-page .chapter-heading>p,.full-reading-page .chinese-source,.full-reading-page .translation p,.full-reading-page .passage-analysis p,.background-reading .teaching-block p,.full-reading-page .theory-strip p,.full-reading-page .daily-example p,.full-reading-page .chapter-recap p,.full-reading-page .causal-flow p,.full-reading-page .chapter-output p,.full-reading-page .chapter-output li,.full-reading-page .practical-speech blockquote {font-size:var(--reader-zh-size);line-height:1.55}
+.full-reading-page .full-article-heading>p {max-width:850px}
+.full-reading-page .full-article-heading .reader-subtitle {font-family:var(--heading-font);font-size:calc(var(--reader-zh-size) + 1px)}
+.full-reading-page .translation p {color:var(--muted);margin-top:9px}
+.full-reading-page .passage-analysis p {margin-top:0}
+.full-reading-page .brief-reading p+p {margin-top:10px}
+.full-reading-page .reading-depth .depth-section {padding:10px 0!important}
+.full-reading-page .reading-depth .depth-section p {font-size:var(--reader-zh-size);line-height:1.55}
+.full-reading-page .reading-depth h4 {font-family:var(--heading-font);font-size:calc(var(--reader-zh-size) - 1px);font-weight:400;line-height:1.45;margin:0 0 5px;color:var(--reading-copper)}
+.full-reading-page .brief-label {font-family:var(--heading-font);font-weight:400}
+.full-reading-page .passage-analysis p strong,.background-reading .teaching-block strong,.chapter-recap strong,.theory-strip p strong,.daily-example p strong,.question-feedback p strong,.question-entry p strong {font-weight:700;color:var(--ink)}
+.background-reading {margin:24px 0 30px;padding:22px 0}
+.background-reading h2 {margin:9px 0 18px}
+.background-reading details {padding:13px 0}
+.background-reading summary {font-size:calc(var(--reader-zh-size) + 1px);line-height:1.45}
+.background-reading .teaching-block {padding-top:3px}
+.background-reading .teaching-block h3 {font-family:var(--heading-font);font-size:calc(var(--reader-zh-size) - 2px);font-weight:400;line-height:1.4;color:var(--reading-copper);margin:14px 0 5px}
+.background-reading .teaching-block p {margin:0;line-height:1.5}
+.full-reading-page .margin-notes,.full-reading-page .margin-note p,.full-reading-page .margin-note>strong {font-family:var(--note-font);font-size:var(--reader-note-size);line-height:1.5}
+.full-reading-page .margin-note>strong {font-weight:700}
+.full-reading-page .margin-note p {margin:5px 0 0}
+.full-reading-page .margin-note {margin-bottom:15px;padding-bottom:8px}
+.full-reading-page .margin-note .note-category {font-family:var(--note-font);font-size:calc(var(--reader-note-size) - 2px)}
+/* Only examples use this role; theory and mechanism sections stay upright. */
+.full-reading-page .reading-depth .depth-section:not(.term-example),.full-reading-page .reading-depth .depth-section:not(.term-example) p,.full-reading-page .reading-depth .depth-section:not(.term-example) h4,.full-reading-page .theory-strip p {font-style:normal}
+.full-reading-page .term-example p,.full-reading-page .term-example h4,.full-reading-page .daily-example p,.background-reading .teaching-example,.background-reading .teaching-example p,.case-example,.case-example p,.case-example h3,.case-example h4 {font-family:var(--example-font);font-style:italic}
+.question-context p,.question-feedback p,.reference-answer p,.question-entry p {line-height:1.6}
+
+/* Small controls keep a separate UI face, while the live specimens show prose. */
+.reading-controls,.reader-preferences,.reader-preferences button,.reader-preferences select,.reader-preferences input,.reader-preferences output,.reader-preferences label,.reader-preferences legend,.reader-preferences small {font-family:var(--sans)}
+.reader-preferences {position:relative;isolation:isolate}
+.reader-preferences:has(.reader-settings-panel) {z-index:65}
+.reader-setting-buttons {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.reader-setting-pill {display:inline-flex;align-items:center;gap:6px;border:1px solid #cbd3c6;background:var(--paper);color:var(--green);border-radius:18px;padding:6px 11px;font-size:12px;line-height:1.35;white-space:nowrap}
+.reader-setting-pill:hover,.reader-setting-pill[aria-expanded=true] {background:var(--sage);border-color:#9cae93}
+.reading-settings-compact {margin:0 0 16px}
+.reader-preferences .reader-settings-panel {position:absolute;inset:calc(100% + 9px) 0 auto auto;z-index:58;width:285px;max-width:calc(100vw - 30px);max-height:min(75vh,700px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:15px;display:block;border:1px solid var(--line);background:var(--paper);border-radius:12px;box-shadow:0 10px 40px #26302022;white-space:normal;line-height:1.5}
+.reading-settings-compact .reader-settings-panel {left:0;right:auto}
+.reader-preferences .reader-settings-full {width:480px}
+.reader-settings-heading {display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:10px}
+.reader-settings-heading>strong {font-size:14px;font-weight:500;color:var(--green)}
+.reader-settings-heading .icon-button {padding:4px}
+.reader-preferences .reader-size-controls {display:grid;gap:13px}
+.reader-preferences .reader-size-row {display:grid!important;grid-template-columns:1fr auto!important;gap:5px!important;align-items:center;font-size:13px!important;margin:0}
+.reader-preferences .reader-size-row input {grid-column:1/-1;width:100%;margin:0;accent-color:var(--green)}
+.reader-preferences output {font-size:12px;color:var(--muted)}
+.reader-preferences fieldset {min-width:0;border:0;border-top:1px solid var(--line);padding:13px 0 0;margin:16px 0 0}
+.reader-preferences legend {float:left;width:100%;font-size:12px;color:var(--green);margin-bottom:9px}
+.reader-font-roles {display:grid;gap:8px}
+.reader-preferences .reader-font-roles label {display:grid;grid-template-columns:1fr 155px;gap:12px;align-items:center;font-size:13px;white-space:normal}
+.reader-preferences select {width:100%;font-size:12px;padding:5px 22px 5px 8px}
+.reader-font-specimens {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reader-preferences .reader-font-specimens legend,.reader-font-specimens small {grid-column:1/-1}
+.reader-font-specimen {text-align:left;padding:10px;border:1px solid var(--line);border-radius:8px;background:transparent;min-width:0}
+.reader-font-specimen[aria-pressed=true] {border-color:var(--green);background:color-mix(in srgb,var(--sage) 60%,var(--paper))}
+.reader-font-name {display:block;font-family:var(--sans);font-size:11px;line-height:1.4;color:var(--green);margin-bottom:6px}
+.reader-font-sample {display:block;font-size:16px;line-height:1.5;color:var(--ink)}
+.reader-font-specimens small {font-size:11px;color:var(--muted);line-height:1.5}
+.reader-general-settings {display:grid;grid-template-columns:1fr 1fr;gap:11px 16px;border-top:1px solid var(--line);margin-top:16px;padding-top:13px}
+.reader-preferences .reader-general-settings label {display:flex;align-items:center;gap:7px;font-size:12px;white-space:normal}
+.reader-general-settings label:first-child {grid-column:1/-1;display:grid;grid-template-columns:1fr 155px}
+.reader-preferences input[type=checkbox] {accent-color:var(--green);margin:0}
+@media(max-width:700px) {
+  .reader-preferences .reader-settings-panel {left:0;right:auto}
+  .reading-controls .reader-preferences .reader-settings-panel {left:-70px}
+  .reader-preferences .reader-settings-full {width:min(450px,calc(100vw - 36px))}
+  .reader-preferences .reader-font-roles label {grid-template-columns:1fr 130px}
+  .reader-setting-buttons {gap:5px}
+  .reader-setting-pill {font-size:11px;padding:6px 9px}
+  .reader-font-sample {font-size:15px}
+}
+@media(max-width:380px) {
+  .reader-font-specimens {grid-template-columns:1fr}
+  .reader-general-settings {grid-template-columns:1fr}
+}
+
+/* Chapter-end theory and case blocks can each be folded without leaving the text. */
+.full-reading-page .chapter-module {margin:22px 0 0}
+.full-reading-page .chapter-module-toggle {display:inline-flex;align-items:center;gap:7px;list-style:none;cursor:pointer;border:1px solid #cbd3c6;background:var(--paper);color:var(--green);border-radius:18px;padding:6px 12px;font:13px/1.4 var(--sans)}
+.full-reading-page .chapter-module-toggle::-webkit-details-marker {display:none}
+.full-reading-page .chapter-module-toggle:before {content:'+';font:16px/1 var(--latin-font),serif}
+.full-reading-page .chapter-module[open]>.chapter-module-toggle:before {content:'−'}
+.full-reading-page .chapter-module-toggle:hover {background:var(--sage)}
+.full-reading-page .chapter-module-toggle:focus-visible {outline:2px solid var(--green);outline-offset:3px}
+.full-reading-page .chapter-module>.chapter-module-toggle .module-when-open {display:none}
+.full-reading-page .chapter-module[open]>.chapter-module-toggle .module-when-open {display:inline}
+.full-reading-page .chapter-module[open]>.chapter-module-toggle .module-when-closed {display:none}
+.full-reading-page .chapter-module .theory-strip {margin-top:10px;padding:21px 25px;gap:18px}
+.full-reading-page .chapter-module .theory-strip h3 {font-family:var(--heading-font);line-height:1.45;margin:8px 0}
+.full-reading-page .chapter-module .theory-strip p {font-family:var(--prose-font);font-size:var(--reader-zh-size);font-style:normal;line-height:1.5}
+.full-reading-page .chapter-module .daily-example {margin-top:10px;padding:20px 10px 18px 0}
+.full-reading-page .chapter-module .case-example h3,.full-reading-page .chapter-module .case-example p {font-family:var(--example-font);font-style:italic;line-height:1.5}
+.full-reading-page .chapter-module .case-example p {font-size:var(--reader-zh-size)}
+.full-reading-page .chapter-module .case-example .eyebrow {font-family:var(--sans);font-style:normal}
+.full-reading-page .chapter-module p strong {font-weight:700;color:var(--ink)}
+@media(max-width:600px) {
+  .full-reading-page .chapter-module .theory-strip {padding:18px;gap:13px}
+  .full-reading-page .chapter-module .daily-example {grid-template-columns:1fr 70px;gap:12px}
+  .full-reading-page .chapter-module .example-flower {transform:scale(.55);transform-origin:center left;width:70px;height:90px}
+}
+/* Passage tools stay close to the sentence they affect. */
+.chapter-reading-controls{margin-top:14px}.chapter-reading-controls .reading-settings-compact{margin-bottom:10px}.full-reading-page .passage-label{gap:8px;justify-content:flex-start}.passage-label>.icon-button:last-child{margin-left:auto}.passage-focus-button{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd3c6;border-radius:16px;padding:4px 8px;background:var(--paper);font:12px/1.35 var(--sans);color:var(--green)}.passage-focus-button[aria-pressed=true]{background:var(--sage)}.passage-focus-status{position:sticky;top:59px;z-index:26;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--green)}.full-reading-page .paragraph-connections{margin-top:12px}.paragraph-connections .chapter-connection{margin:10px 0 0;padding-top:0;border:0}.paragraph-connections .connection-content{padding:12px 0 0}.paragraph-connections h4{margin:0 0 6px;font:400 calc(var(--reader-zh-size) - 1px)/1.45 var(--heading-font);color:var(--reading-copper)}.full-reading-page .chapter-connection.is-theory p{font-style:normal}.full-reading-page .chapter-connection.is-example p,.full-reading-page .chapter-connection.is-example h4{font-family:var(--example-font);font-style:italic}.full-reading-page .passage-original{top:85px}.full-reading-page[data-passage-focus] .full-article-heading,.full-reading-page[data-passage-focus] .source-note{display:none}.poem-attribution a{color:inherit}.poem-attribution a:hover{text-decoration:underline}
+.question-ai-answer{margin-top:14px;padding:13px 15px;background:color-mix(in srgb,var(--sage) 30%,var(--paper));border:1px solid var(--line);border-radius:8px;line-height:1.6;font-family:var(--prose-font)}.question-ai-label{display:flex;align-items:center;gap:8px;color:var(--green);font:13px/1.4 var(--heading-font);margin-bottom:7px}.question-ai-text{white-space:pre-line}.question-ai-text p,.saved-question-text{font-size:var(--reader-zh-size);line-height:1.55!important;margin:7px 0!important}.question-ai-answer .entry-actions{margin-top:8px}.saved-question{padding-top:12px}.saved-question>.entry-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.case-example p,.case-example h3,.case-example h4{font-family:var(--example-font);font-style:italic}

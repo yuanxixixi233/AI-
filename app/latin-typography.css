@@ -1,0 +1,34 @@
+/* Latin text uses Times New Roman; CJK keeps its chosen reading role. */
+@font-face {
+  font-family: "Zhixu Latin";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-218F;
+}
+@font-face {
+  font-family: "Zhixu Latin";
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT");
+  font-weight: 700;
+  font-style: normal;
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-218F;
+}
+@font-face {
+  font-family: "Zhixu Latin";
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
+  font-weight: 400;
+  font-style: italic;
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-218F;
+}
+@font-face {
+  font-family: "Zhixu Latin";
+  src: local("Times New Roman Bold Italic"), local("TimesNewRomanPS-BoldItalicMT");
+  font-weight: 700;
+  font-style: italic;
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-218F;
+}
+:root {
+  --latin-font: "Zhixu Latin", "Times New Roman", Times;
+}
+code,pre,kbd,samp,.font-mono {font-family:var(--latin-font),var(--prose-font)}
+.font-sans {font-family:var(--sans)}

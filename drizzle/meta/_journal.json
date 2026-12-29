@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796729908313,
+      "tag": "0000_naive_redwing",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796805000000,
+      "tag": "0001_study_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796829000000,
+      "tag": "0002_editorial_work",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+/* Keep explanations upright and examples in the reader's chosen example face. */
+.full-reading-page .background-reading .teaching-block p.teaching-inline-example {
+  margin:7px 0 12px;
+  padding:7px 12px;
+  border-left:2px solid var(--sage);
+  font-family:var(--example-font);
+  font-size:var(--reader-zh-size);
+  font-style:italic;
+  line-height:1.55;
+  color:var(--muted);
+}
+.teaching-inline-example>span {color:var(--reading-green)}
+.full-reading-page .chapter-heading h2 {font-family:var(--heading-font);font-weight:700;color:var(--reading-green)}
+
+/* Each brief stays in source order, with a separate heading and explanation. */
+.full-reading-page .compact-reading .brief-item+.brief-item {margin-top:14px}
+.full-reading-page .compact-reading .brief-item>.brief-label {
+  display:block;
+  margin:0 0 5px;
+  font-family:var(--heading-font);
+  font-size:calc(var(--reader-zh-size) - 1px);
+  font-weight:400;
+  line-height:1.45;
+}
+.full-reading-page .compact-reading .brief-item>p,.full-reading-page .reading-main-idea {display:block;margin:0;font-weight:400}
+.full-reading-page .reading-depth h4 {display:block}
+
+.full-reading-page .reflection-example p,.full-reading-page .reflection-example li {
+  font-family:var(--prose-font);
+  font-size:var(--reader-zh-size);
+  line-height:1.55;
+  font-weight:400;
+}
+.full-reading-page .reflection-example .reflection-intro {font-family:var(--note-font);font-size:calc(var(--reader-zh-size) - 2px)}
+.full-reading-page .reflection-example li strong,.full-reading-page .reflection-example p strong {font-weight:700;color:var(--ink)}
+.full-reading-page .reflection-example ol {gap:8px}
+
+.full-reading-page .practical-speech {
+  container: speech / inline-size;
+  overflow-wrap: anywhere;
+  font-size:var(--reader-zh-size);
+}
+.full-reading-page .practical-speech .eyebrow {font-weight:700;color:var(--terracotta)}
+.full-reading-page .practical-speech h2 {
+  margin:10px 0 26px;max-width:36em;text-wrap:pretty;
+  font:700 1.36em/1.5 var(--heading-font);color:var(--ink);
+}
+.full-reading-page .practical-speech h3 {
+  display:flex;gap:14px;align-items:center;
+  font:700 1.12em/1.5 var(--heading-font);
+  color:var(--reading-green);margin:0;
+}
+.full-reading-page .practical-speech h3::after {content:'';height:1px;flex:1;background:#a9b9ac}
+.full-reading-page .speech-angles {margin-top:20px}
+.full-reading-page .speech-angles>ol {list-style:none;margin:0;padding:0}
+.full-reading-page .speech-angles>ol,.full-reading-page .speech-breakdown {counter-reset:topic}
+.full-reading-page .practical-speech .speech-part {
+  counter-increment:topic;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;gap:10px;
+  padding:1.1em 0 1.2em;
+}
+.full-reading-page .practical-speech .speech-part+.speech-part {border-top:1px solid var(--line)}
+.full-reading-page .practical-speech h4 {
+  color:#244538;margin:0;font:700 1.03em/1.58 var(--heading-font);
+  text-wrap:pretty;
+}
+.full-reading-page .practical-speech h4::before {
+  content:counter(topic,decimal-leading-zero);
+  color:var(--terracotta);margin-right:0.65em;
+  font:700 0.89em/1.6 var(--latin-font);
+}
+.full-reading-page .practical-speech :is(p,.speech-actions>li) {
+  margin:0;font:400 1em/1.75 var(--note-font);color:#39433d;
+}
+.full-reading-page .practical-speech .speech-copy>*+* {margin-top:.55em}
+.full-reading-page .practical-speech .speech-copy .speech-example {
+  padding:.12em 0 .12em .85em;border-left:2px solid #c9a28c;color:#555e55;
+}
+.full-reading-page .practical-speech .speech-actions {padding-left:1.32em;margin-bottom:0;list-style:disc}
+.full-reading-page .practical-speech .speech-actions>li+li {margin-top:.42em}
+.full-reading-page .speech-actions>li::marker {color:var(--terracotta)}
+.full-reading-page .practical-speech strong {font-weight:700;color:#224d39}
+.full-reading-page .practical-speech h4>strong {color:inherit}
+.full-reading-page .practical-speech .speech-reference {
+  margin-top:16px;padding:1.15em 1.35em;background:#e9eee5;border-radius:4px 4px 20px 4px;
+}
+.full-reading-page .practical-speech .speech-reference h3 {font-size:1.03em;margin-bottom:.52em}
+.full-reading-page .practical-speech .speech-reference h3::after {display:none}
+.full-reading-page .practical-speech .speech-reference blockquote {border:0;padding:0;margin:0;font-size:1em}
+@container speech (min-width: 43em) {
+  .full-reading-page .practical-speech .speech-part:has(>h4) {
+    grid-template-columns:minmax(11em,24%) minmax(0,1fr);gap:4%;
+  }
+  .full-reading-page .practical-speech h4::before {display:block;margin-bottom:.26em}
+  .full-reading-page .practical-speech .speech-reference {display:grid;grid-template-columns:24% minmax(0,1fr);gap:4%}
+  .full-reading-page .practical-speech .speech-reference blockquote:only-child {grid-column:1/-1}
+}
+
+.reader-finish {border-top:1px solid var(--line);margin-top:24px;padding:20px 0 8px}
+.reader-finish-source {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 18px;font:14px/1.5 var(--note-font)}
+.reader-finish-source>span {color:var(--muted)}
+.reader-finish-source>a {display:inline-flex;align-items:center;gap:5px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.reader-finish nav {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:15px}
+.reader-finish nav button {display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd3c6;border-radius:18px;padding:6px 11px;background:var(--paper);color:var(--green);font:14px/1.4 var(--sans)}
+.reader-finish nav button:hover {background:var(--sage)}
+@media(max-width:600px) {
+  .reader-finish {padding-top:17px}
+  .reader-finish nav {gap:7px}
+  .reader-finish nav button {font-size:14px;padding:6px 10px}
+  .reader-finish-source {font-size:14px}
+}
+
+
+.lesson-opening {margin:1.25rem 0 .8rem;color:inherit}
+.lesson-opening .lesson-fold {border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:0;background:color-mix(in srgb,var(--sage) 18%,transparent)}
+.lesson-opening .lesson-fold>summary,.lesson-opening .lesson-start {display:flex;align-items:center;gap:1.1em;padding:.75em 1em;font:600 clamp(17px,1.4vw,21px)/1.5 var(--serif);list-style:none;margin:0}
+.lesson-opening .lesson-fold>summary {cursor:pointer;color:var(--green);border-radius:10px}
+.lesson-fold>summary::-webkit-details-marker {display:none}
+.lesson-fold>summary:hover {background:color-mix(in srgb,var(--sage) 38%,transparent)}
+.lesson-fold>summary:focus-visible {outline:2px solid var(--green);outline-offset:2px}
+.lesson-fold>summary>span,.lesson-start>span {font:500 .76em/1.4 var(--serif);color:var(--muted);padding-right:1.2em;border-right:1px solid var(--line)}
+.lesson-fold>summary>small {margin-left:auto;font:400 .76em/1.5 var(--serif)}
+.lesson-fold>summary>small:before {content:"展开"}
+.lesson-fold[open]>summary>small:before {content:"收起"}
+.lesson-fold>summary>small:after {content:"";display:inline-block;width:.48em;height:.48em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.18em) rotate(45deg);margin-left:.75em}
+.lesson-fold[open]>summary>small:after {transform:rotate(225deg)}
+.lesson-fold[open]>summary {border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+.lesson-fold>.lesson-body,.lesson-fold>.background-reading {max-width:52em;margin:auto;padding:1em 4%;border:0}
+.lesson-body section {margin:1.35em 0}
+.lesson-body section h3 {font-size:1.1em;line-height:1.65;margin:.8em 0 .35em;font-weight:650}
+.lesson-body p {line-height:1.95;margin:.55em 0;white-space:pre-line}
+.lesson-body .lesson-conclusion {border-left:3px solid #89a698;padding-left:1em}
+.lesson-opening .lesson-start {margin-top:1em;border-top:2px solid var(--green);color:var(--ink)}
+@media(max-width:480px){.lesson-opening .lesson-fold>summary,.lesson-opening .lesson-start{gap:.7em;padding:.75em}.lesson-fold>summary>span,.lesson-start>span{padding-right:.7em}}
+.view-figure{display:block;max-width:100%;background:none;border:none;padding:0;cursor:zoom-in;margin:auto}
+dialog.figure-modal[open]{display:flex;flex-direction:column;position:fixed;inset:0;margin:auto;width:96vw;height:96dvh;max-width:none;max-height:none;background:transparent;border:0;padding:0;color:white}
+.figure-modal::backdrop{background:rgb(9 17 14 / 92%)}
+.figure-controls{display:flex;align-items:center;gap:5px;align-self:center;flex-shrink:0;margin-bottom:10px}
+.figure-controls button{display:grid;place-items:center;background:#ffffff18;color:white;border:1px solid #ffffff38;min-width:44px;height:44px;border-radius:9px;cursor:pointer;padding:0 12px;font:500 16px system-ui}
+.figure-controls button:disabled{opacity:.38;cursor:default}
+.figure-frame{display:flex;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.figure-frame img{margin:auto;max-width:none;max-height:none;flex:none;height:auto}
+.passage-analysis p strong,.lesson-body strong,.margin-note p strong,.practical-speech p strong,.teaching-block p strong{font-weight:750!important;color:var(--ink);font-synthesis:weight}
+.passage-analysis .brief-item p+p,.passage-analysis .depth-section p+p,.margin-note p+p{margin-top:.65em}
+
+.lesson-opening .lesson-lead,.lesson-opening .lesson-qa h3{
+ display:flex;align-items:flex-start;gap:.65em;text-align:left;color:var(--green);font-weight:700;line-height:1.6
+}
+.lesson-opening .lesson-lead svg,.lesson-qa h3 svg{
+ width:1.15em;height:1.15em;flex:none;margin-top:.22em;stroke-width:1.8
+}
+.lesson-opening .lesson-qa h3 svg{
+ box-sizing:content-box;padding:.25em;margin-top:0;border-radius:50%;background:#f6e6ce;color:#915422
+}
+.lesson-body section+section{border-top:1px solid var(--line);padding-top:.65em}
+.lesson-opening .lesson-qa p{margin-left:2.53em}
+.lesson-opening .concept-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3em}
+.lesson-opening .concept-ink{
+ display:inline-flex;align-items:baseline;gap:.6em;max-width:100%;box-sizing:border-box;
+ padding:.17em .68em .21em .55em;border-radius:6px;background:#dcece3;color:#215945;
+ font-weight:700;line-height:1.55;overflow-wrap:anywhere;text-align:left
+}
+.lesson-opening .concept-ink small{
+ font:600 .76em/1.1 Georgia,serif;letter-spacing:.05em;border-right:1px solid #91b9a7;padding-right:.65em
+}
+.lesson-opening .concept-en{font-size:.88em;font-weight:500;opacity:.83;overflow-wrap:anywhere}
+@media(max-width:600px){.lesson-opening .lesson-qa p{margin-left:0}}
